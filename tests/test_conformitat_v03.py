@@ -129,22 +129,32 @@ def _sources_trencats(data, ruta):
 
 
 def test_index_md_conformes_a_v03():
-    """Tots els index.md: frontmatter v0.3 (okf_version/title/description/license)
-    i enllaços relatius del cos resolts."""
+    """Regla §8 de l'especificació (E004): només l'`index.md` de l'arrel duu
+    frontmatter v0.3 (okf_version/title/description/license); els `index.md` de
+    subcarpeta van SENSE frontmatter (només enllaços). Tots resolen els seus
+    enllaços relatius."""
+    arrel = REPO_ARREL / "index.md"
     errors = []
     indexes = [p for p in _fitxers_md_en_scope() if p.name == "index.md"]
     assert len(indexes) >= INDEX_MINIM
+    if arrel not in indexes:
+        errors.append(f"falta index.md a l'arrel del repo: {arrel}")
 
     for p in indexes:
-        data, errs = v.extreure_yaml(str(p))
-        if data is None:
-            errors.append(f"{p}: YAML no parsejable ({errs})")
-            continue
-        for k in ("okf_version", "title", "description", "license"):
-            if not data.get(k):
-                errors.append(f"{p}: falta '{k}'")
-        if data.get("okf_version") != "0.3":
-            errors.append(f"{p}: okf_version = {data.get('okf_version')!r}")
+        es_arrel = (p == arrel)
+        data, _errs = v.extreure_yaml(str(p))
+        if es_arrel:
+            if data is None:
+                errors.append(f"{p}: l'index.md de l'arrel ha de dur frontmatter (E004)")
+                continue
+            for k in ("okf_version", "title", "description", "license"):
+                if not data.get(k):
+                    errors.append(f"{p}: falta '{k}'")
+            if data.get("okf_version") != "0.3":
+                errors.append(f"{p}: okf_version = {data.get('okf_version')!r}")
+        else:
+            if data is not None:
+                errors.append(f"{p}: index.md de subcarpeta NO ha de dur frontmatter (E004)")
         tr = _enllacos_trencats(p)
         if tr:
             errors.append(f"{p}: enllaços relatius trencats: {tr}")

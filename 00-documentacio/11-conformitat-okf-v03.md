@@ -20,7 +20,7 @@ generated:
   by: "anthropic/claude-opus-4.5"
   at: "2026-11-20T09:15:00Z"
 verified:
-  - by: "human:Josep Montañà"
+  - by: "human:jmonta23"
     at: "2026-11-20T09:26:00Z"
 sources:
   - resource: "/README.md"
@@ -156,7 +156,7 @@ generated:
   by: "anthropic/claude-opus-4.5"
   at: "2026-11-19T10:00:00Z"
 verified:
-  - by: "human:Josep Montañà"
+  - by: "human:jmonta23"
     at: "2026-11-19T12:00:00Z"   # posterior a generated.at → segell vàlid
 ```
 

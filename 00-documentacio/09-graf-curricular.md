@@ -389,7 +389,7 @@ L'especificació OKF v0.3 de Google introdueix camps opcionals de governança (`
 
 **Regles de conformitat amb OKF v0.3 (additives, 100% retrocompatibles):**
 
-- **`index.md` autodescriptiu:** tots els bundles (i l'arrel del repo) declaren `okf_version: "0.3"`, `title`, `description` (una frase clara per al *routing* d'agents) i `license`. Els `index.md` no són nodes: s'ignoren sense exigir `id` ni `authors`.
+- **`index.md` autodescriptiu (regla §8, E004):** **només l'`index.md` de l'arrel del repo** duu frontmatter v0.3 (`okf_version: "0.3"`, `title`, `description` — una frase clara per al *routing* d'agents — i `license`). Els `index.md` de **subcarpeta van sense frontmatter** (només el títol i els enllaços): un `index.md` de subcarpeta amb frontmatter incompleix la regla §8 (error **E004** del validador oficial). Els `index.md` no són nodes: s'ignoren sense exigir `id` ni `authors`.
 - **Actors amb prefix:** `generated.by` i `verified[].by` poden usar `human:<id>`, `process:<id>`, `team:<id>` o `<producer>/<version>`. **Només un actor amb prefix `human:` atorga l'estat `human-reviewed`**; la resta són revisions automàtiques o de procés (un `team:` no equival a una revisió humana individual).
 - **Frescor de la verificació:** `verified[].at >= generated.at`. Si un agent edita el node després de la verificació (`generated.at` posterior), la verificació humana caduca fins a una nova confirmació.
 - **`verified` complet:** cada entrada de `verified` ha de dur **obligatòriament** `by` i `at` (Y056). Una entrada incompleta es rebutja.
